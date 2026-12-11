@@ -1,0 +1,48 @@
+[project]
+name = "dirseek"
+version = "0.0.1"
+description = "Semantic virtual file system (FUSE + local AI models)"
+requires-python = ">=3.12"
+
+dependencies = [
+    "pymupdf",
+    "typer",
+    "python-docx",
+    "python-pptx",
+    "odfpy",
+    "lxml",
+    "sentence-transformers",
+    "numpy",
+    "prompt_toolkit",
+    "rich",
+    "pyfuse3",
+    "trio",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/dirseek/cli/interactive.py" = ["BLE001"]
+"src/dirseek/cli/models.py" = ["BLE001"]
+"src/dirseek/daemon.py" = ["BLE001"]
+"src/dirseek/indexer/indexing.py" = ["BLE001"]
+"src/dirseek/shell.py" = ["BLE001"]
+"src/dirseek/watcher.py" = ["BLE001"]
+
+[project.scripts]
+dirseek = "dirseek.cli:app"
+
+[tool.pytest.ini_options]
+markers = ["ollama: test uses the real OllamaJudge instead of the disabled one"]
